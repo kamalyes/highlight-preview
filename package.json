@@ -1,0 +1,306 @@
+{
+  "name": "highlight-preview",
+  "displayName": "Highlight Preview",
+  "description": "All-in-one highlight & preview extension - TODO highlights, symbol matching, color preview, URL image preview, and more",
+  "version": "1.0.0",
+  "publisher": "kamalyes",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kamalyes/highlight-preview"
+  },
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "webpack --mode production",
+    "watch": "webpack --mode development --watch",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "categories": [
+    "Programming Languages",
+    "Visualization",
+    "Other"
+  ],
+  "keywords": [
+    "highlight",
+    "preview",
+    "todo",
+    "color",
+    "image",
+    "symbol",
+    "regex",
+    "bracket",
+    "scrollbar"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "icon": "assets/icon.png",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "highlight-preview",
+          "title": "Highlight Preview",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "highlight-preview": [
+        {
+          "id": "highlightPreview.todoTree",
+          "name": "TODO List",
+          "icon": "assets/icon.svg"
+        },
+        {
+          "id": "highlightPreview.colorTree",
+          "name": "Color Palette",
+          "icon": "assets/icon.svg"
+        },
+        {
+          "id": "highlightPreview.symbolTree",
+          "name": "Symbol Issues",
+          "icon": "assets/icon.svg"
+        },
+        {
+          "id": "highlightPreview.invisibleTree",
+          "name": "Invisible Chars",
+          "icon": "assets/icon.svg"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "highlightPreview.showDashboard",
+        "title": "Show Dashboard"
+      },
+      {
+        "command": "highlightPreview.refresh",
+        "title": "Refresh Highlights"
+      },
+      {
+        "command": "highlightPreview.todo.goto",
+        "title": "Go to TODO"
+      },
+      {
+        "command": "highlightPreview.todo.toggleHighlight",
+        "title": "Toggle TODO Highlight"
+      },
+      {
+        "command": "highlightPreview.symbol.fixCurrent",
+        "title": "Fix Symbol at Cursor"
+      },
+      {
+        "command": "highlightPreview.symbol.fixAll",
+        "title": "Fix All Symbols in Document"
+      },
+      {
+        "command": "highlightPreview.color.pick",
+        "title": "Pick Color at Cursor"
+      },
+      {
+        "command": "highlightPreview.color.replace",
+        "title": "Replace Color Format"
+      },
+      {
+        "command": "highlightPreview.url.preview",
+        "title": "Preview URL Image"
+      },
+      {
+        "command": "highlightPreview.regex.test",
+        "title": "Test Regex at Cursor"
+      },
+      {
+        "command": "highlightPreview.logLevel.highlight",
+        "title": "Toggle Log Level Highlight"
+      },
+      {
+        "command": "highlightPreview.scrollbar.toggle",
+        "title": "Toggle Enhanced Scrollbar"
+      },
+      {
+        "command": "highlightPreview.minimap.toggleSize",
+        "title": "Toggle Minimap Width (Fill / Fit)"
+      },
+      {
+        "command": "highlightPreview.invisible.remove",
+        "title": "Remove Invisible Character"
+      },
+      {
+        "command": "highlightPreview.invisible.removeAll",
+        "title": "Remove All Invisible Characters"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "highlightPreview.symbol.fixCurrent",
+        "key": "alt+shift+f7",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlightPreview.symbol.fixAll",
+        "key": "alt+shift+f8",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlightPreview.color.pick",
+        "key": "alt+shift+c",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlightPreview.url.preview",
+        "key": "alt+shift+p",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlightPreview.regex.test",
+        "key": "alt+shift+r",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "highlightPreview.minimap.toggleSize",
+        "key": "alt+shift+m",
+        "when": "editorTextFocus"
+      }
+    ],
+    "configuration": {
+      "title": "Highlight Preview",
+      "properties": {
+        "highlightPreview.todo.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable TODO highlight"
+        },
+        "highlightPreview.todo.keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "TODO",
+            "FIXME",
+            "HACK",
+            "XXX",
+            "NOTE",
+            "BUG",
+            "WARN",
+            "PERF"
+          ],
+          "description": "TODO keywords to highlight"
+        },
+        "highlightPreview.todo.colors": {
+          "type": "object",
+          "default": {
+            "TODO": "#fff",
+            "FIXME": "#f44",
+            "HACK": "#ff0",
+            "XXX": "#f90",
+            "NOTE": "#4caf50",
+            "BUG": "#f44",
+            "WARN": "#ff9800",
+            "PERF": "#9c27b0"
+          },
+          "description": "Background colors for each TODO keyword"
+        },
+        "highlightPreview.symbol.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable symbol highlight"
+        },
+        "highlightPreview.symbol.highlightUnmatched": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight unmatched symbols"
+        },
+        "highlightPreview.color.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable color highlight"
+        },
+        "highlightPreview.color.showBox": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show inline color box"
+        },
+        "highlightPreview.color.boxSize": {
+          "type": "number",
+          "default": 10,
+          "description": "Color box size in pixels"
+        },
+        "highlightPreview.urlPreview.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable URL image preview"
+        },
+        "highlightPreview.urlPreview.maxSize": {
+          "type": "number",
+          "default": 300,
+          "description": "Max preview image size in pixels"
+        },
+        "highlightPreview.regex.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable regex highlight"
+        },
+        "highlightPreview.logLevel.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable log level highlight"
+        },
+        "highlightPreview.scrollbar.enhanced": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable enhanced scrollbar decorations"
+        },
+        "highlightPreview.scrollbar.width": {
+          "type": "number",
+          "default": 20,
+          "description": "Scrollbar decoration width"
+        },
+        "highlightPreview.minimap.size": {
+          "type": "string",
+          "default": "fill",
+          "enum": [
+            "proportional",
+            "fill"
+          ],
+          "enumDescriptions": [
+            "Minimap width scales with the editor content",
+            "Minimap fills the available space (wider, markers more visible)"
+          ],
+          "description": "Minimap size mode. 'fill' makes the minimap wider so markers are easier to see."
+        },
+        "highlightPreview.trailingWhitespace.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight trailing whitespace (spaces/tabs at end of lines)"
+        },
+        "highlightPreview.debugStatement.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Highlight debug statements (console.log, debugger, print, etc.)"
+        },
+        "highlightPreview.secretDetection.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Detect and highlight potential secrets/API keys/passwords in code"
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.22.0",
+    "sharp": "^0.34.5",
+    "ts-loader": "^9.5.0",
+    "typescript": "^5.3.0",
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.0"
+  }
+}

@@ -1,0 +1,7 @@
+export { createDecorationType, clearAndDisposeDecorations, disposeDecorationMap, clearDecorationList, disposeDecorationList, toRange, toDecorationOption, createKeywordDecorationMap, applyKeywordDecorations } from './decorator'
+export { hexToRgb, rgbToHex, rgbToHsl, hslToRgb, parseColor, convertColor } from './color'
+export type { RgbColor, HslColor, ParsedColor } from './color'
+export { PlaceholderNode, RootNode, GroupNode, FileNode, ItemNode, createPlaceholderTreeItem, createRootTreeItem, createGroupTreeItem, createFileTreeItem, groupBy, sortMapEntries, BaseTreeProvider } from './tree'
+export type { TreeNode } from './tree'
+export { scanLines, scanDocumentLines, isPositionInMatch, findMatchAtPosition, scanWorkspaceFiles, escapeMarkdown, truncate } from './scanner'
+export type { LineMatch } from './scanner'
